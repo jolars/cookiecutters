@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>jolars/renovate-config"],
+  "enabledManagers": ["github-actions", "pep621"],
+  "includePaths": [".github/**", "pyproject.toml"],
+  "packageRules": [
+    {
+      "matchManagers": ["pep621"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": false,
+      "groupName": "Python dependencies"
+    }
+  ]
+}

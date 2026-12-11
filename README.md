@@ -7,7 +7,7 @@ you get started with best practices and standard structures for different kinds
 of applications and libraries.
 
 Package templates are available for Rust, Python, Python/C++, Julia, and R. They
-share a repository baseline built around devenv, GitHub Actions, Dependabot,
+share a repository baseline built around devenv, GitHub Actions, Renovate,
 Panache, Versionary, and `AGENTS.md`. Separate templates cover reproducible R
 projects and LaTeX documents.
 

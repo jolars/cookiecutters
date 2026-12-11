@@ -13,10 +13,10 @@ The maintained package templates are:
 - `python_cpp_package`
 - `r_package`
 
-They share a baseline built around devenv, GitHub Actions, grouped Dependabot
-updates, Panache, Versionary, and `AGENTS.md`. The repository also contains an R
-research-project template and three TeX templates; do not assume the package
-release baseline belongs in those project types.
+They share a baseline built around devenv, GitHub Actions, Renovate, Panache,
+Versionary, and `AGENTS.md`. The repository also contains an R research-project
+template and three TeX templates. Keep the package release baseline scoped to
+package templates.
 
 Each template has its own `cookiecutter.json` and generated-directory
 expression. Inspect those files rather than assuming variable names. Preserve
@@ -26,7 +26,7 @@ assets that Jinja must not interpret.
 ## Editing and validation
 
 Keep template values consistent across manifests, README files, CI, devenv,
-Versionary, Dependabot, Panache, and `AGENTS.md`. Do not reintroduce
+Versionary, Renovate, Panache, and `AGENTS.md`. Do not reintroduce
 release-please or semantic-release into package templates.
 
 Render every changed template into a fresh directory under `/tmp` with
