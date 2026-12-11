@@ -40,6 +40,11 @@ Renovate, Panache, Versionary, and `AGENTS.md`. The research template includes a
 LaTeX manuscript, a research plan, and optional Rust bindings for Python. Follow
 the generated `AGENTS.md` or README for the project's setup and checks.
 
+The standalone LaTeX templates and `r-project` use Badness to format LaTeX
+and BibTeX. After initializing Git, enter `devenv shell` to install the
+pre-commit hook. Run `badness format .` to format the whole project. If the
+hook reformats staged files, stage the changes and commit again.
+
 For a pure Python investigation, choose `no` at the Rust bindings prompt. In
 scripts, pass `language=python use_rust=no`. Use `language=r` or
 `language=julia` for the other backends.

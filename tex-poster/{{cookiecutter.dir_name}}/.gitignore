@@ -310,3 +310,6 @@ TSWLatexianTemp*
 
 *.glstex
 
+# devenv
+/.devenv/
+/.pre-commit-config.yaml
