@@ -12,7 +12,7 @@ dev = ["pytest>=8"]
 
 [build-system]
 {% if cookiecutter.__with_rust == 'yes' -%}
-requires = ["maturin>=1.9,<2"]
+requires = ["maturin>=1.16.0,<2"]
 build-backend = "maturin"
 
 [tool.maturin]
