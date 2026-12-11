@@ -81,7 +81,12 @@ class TemplateTests(unittest.TestCase):
         metadata = tomllib.loads((project / "pyproject.toml").read_text())
         self.assertEqual(metadata["project"]["name"], "research-project")
         self.assertEqual(metadata["project"]["requires-python"], ">=3.13")
-        self.assertIn("pytest>=8", metadata["dependency-groups"]["dev"])
+        self.assertTrue(
+            any(
+                dep.startswith("pytest>=")
+                for dep in metadata["dependency-groups"]["dev"]
+            )
+        )
         self.assertEqual(metadata["build-system"]["build-backend"], "maturin")
         self.assertEqual(
             metadata["tool"]["maturin"]["module-name"], "research_project._native"

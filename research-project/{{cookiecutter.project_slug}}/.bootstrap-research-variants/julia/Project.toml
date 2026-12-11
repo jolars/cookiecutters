@@ -1,7 +1,7 @@
-name = {{ cookiecutter.module_name | tojson }}
+name = "{{ cookiecutter.module_name }}"
 uuid = "00000000-0000-0000-0000-000000000000"
 version = "0.1.0"
-authors = [{{ cookiecutter.author_name | tojson }}]
+authors = ["{{ (cookiecutter.author_name | tojson)[1:-1] }}"]
 
 [compat]
 julia = "1.10"

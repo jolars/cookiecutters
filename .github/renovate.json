@@ -1,6 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>jolars/renovate-config"],
-  "enabledManagers": ["github-actions"],
-  "includePaths": [".github/**", "research-project/**/.github/workflows/**"]
+  "enabledManagers": ["github-actions", "cargo", "julia", "pep621", "custom.regex"],
+  "includePaths": ["**/.github/**", "**/Cargo.toml", "**/Project.toml", "**/pyproject.toml"],
+  "customManagers": [
+    {
+      "description": "Extract versioned requirements from the Jinja research Python manifest",
+      "customType": "regex",
+      "managerFilePatterns": ["research-project/**/python/pyproject.toml"],
+      "matchStrings": ["\"(?<depName>hatchling|maturin|pytest)>=(?<currentValue>\\d+(?:\\.\\d+)*)"],
+      "datasourceTemplate": "pypi",
+      "versioningTemplate": "pep440"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Update package constraints in templates without lockfiles",
+      "matchManagers": ["cargo", "pep621"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Respect the research build backends' existing upper bounds",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["research-project/**/python/pyproject.toml"],
+      "matchDepNames": ["hatchling", "maturin"],
+      "allowedVersions": "<2"
+    },
+    {
+      "description": "Keep the supported Python versions in sync with the rest of each template",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
+    }
+  ]
 }
