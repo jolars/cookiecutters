@@ -17,32 +17,32 @@ git clone https://github.com/jolars/cookiecutters.git ~/.cookiecutters
 
 Run the commands below from the directory where you want the new project.
 
-| Project | Command |
-| --- | --- |
-| Python package | `cookiecutter python-package` |
-| Python package with C++ | `cookiecutter python-cpp-package` |
-| Rust package | `cookiecutter rust-package` |
-| Julia package | `cookiecutter julia-package` |
-| R package | `cookiecutter r-package` |
-| R, Python, or Julia investigation with a manuscript | `cookiecutter research-project` |
-| Reproducible project with an embedded R package | `cookiecutter r-project` |
-| Standalone LaTeX article | `cookiecutter tex-article` |
-| Slides or poster | `cookiecutter tex-presentation` or `cookiecutter tex-poster` |
+  | Project                                             | Command                                                      |
+  | ---                                                 | ---                                                          |
+  | Python package                                      | `cookiecutter python-package`                                |
+  | Python package with C++                             | `cookiecutter python-cpp-package`                            |
+  | Rust package                                        | `cookiecutter rust-package`                                  |
+  | Julia package                                       | `cookiecutter julia-package`                                 |
+  | R package                                           | `cookiecutter r-package`                                     |
+  | R, Python, or Julia investigation with a manuscript | `cookiecutter research-project`                              |
+  | Reproducible project with an embedded R package     | `cookiecutter r-project`                                     |
+  | Standalone LaTeX article                            | `cookiecutter tex-article`                                   |
+  | Slides or poster                                    | `cookiecutter tex-presentation` or `cookiecutter tex-poster` |
 
 The commands prompt for project details. `cookiecutter --list-installed` lists
 available templates. On Johan's NixOS machines, `cc` is an alias for
-`cookiecutter`, and the `bootstrap-project` and `bootstrap-research` Codex skills
-use the same checkout. Pull template updates there with
+`cookiecutter`, and the `bootstrap-project` and `bootstrap-research` Codex
+skills use the same checkout. Pull template updates there with
 `git -C ~/.cookiecutters pull --ff-only`.
 
-Package templates share a baseline built around devenv, GitHub Actions, Renovate,
-Panache, Versionary, and `AGENTS.md`. The research template includes a LaTeX
-manuscript, a research plan, and optional Rust bindings for Python. Follow the
-generated `AGENTS.md` or README for the project's setup and checks.
+Package templates share a baseline built around devenv, GitHub Actions,
+Renovate, Panache, Versionary, and `AGENTS.md`. The research template includes a
+LaTeX manuscript, a research plan, and optional Rust bindings for Python. Follow
+the generated `AGENTS.md` or README for the project's setup and checks.
 
 For a pure Python investigation, choose `no` at the Rust bindings prompt. In
-scripts, pass `language=python use_rust=no`. Use `language=r` or `language=julia`
-for the other backends.
+scripts, pass `language=python use_rust=no`. Use `language=r` or
+`language=julia` for the other backends.
 
 Package templates and the R research-project template define development
 commands as [devenv tasks](https://devenv.sh/tasks/) in `devenv.nix`. Run
