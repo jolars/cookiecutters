@@ -21,7 +21,7 @@ Each directory with a `cookiecutter.json` defines an independent template. See
   bait).
 - Check the rendered directory name in the template you're editing. Most use
   `{{cookiecutter.dir_name}}`. `tex-poster` uses `{{cookiecutter.slug}}`, and
-  `research_project` uses `{{cookiecutter.project_slug}}`.
+  `research-project` uses `{{cookiecutter.project_slug}}`.
 - File and directory names, not just file contents, are rendered—e.g.
   `{{cookiecutter.project_slug}}.tex`.
 - Untracked leftover directories like `{{cookiecutter.slug}}/` or
@@ -63,7 +63,7 @@ dispatch). A change to one template only triggers its own workflow—so verify t
 generation locally for the template you touched rather than relying on CI to
 cover siblings.
 
-Run `python3 research_project/tests/test_template.py` from the repository root
+Run `python3 research-project/tests/test_template.py` from the repository root
 to check the research variants. The suite renders into temporary directories.
 
 ## Conventions baked into the generated projects

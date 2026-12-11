@@ -24,7 +24,7 @@ Run the commands below from the directory where you want the new project.
 | Rust package | `cookiecutter rust_package` |
 | Julia package | `cookiecutter julia_package` |
 | R package | `cookiecutter r_package` |
-| R, Python, or Julia investigation with a manuscript | `cookiecutter research_project` |
+| R, Python, or Julia investigation with a manuscript | `cookiecutter research-project` |
 | Reproducible project with an embedded R package | `cookiecutter r_project` |
 | Standalone LaTeX article | `cookiecutter tex_article` |
 | Slides or poster | `cookiecutter tex_presentation` or `cookiecutter tex-poster` |

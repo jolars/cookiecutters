@@ -14,7 +14,7 @@ The maintained package templates are:
 - `r_package`
 
 They share a baseline built around devenv, GitHub Actions, Renovate, Panache,
-Versionary, and `AGENTS.md`. The repository also contains `research_project`
+Versionary, and `AGENTS.md`. The repository also contains `research-project`
 for R, Python, or Julia investigations with a manuscript, `r_project` for
 research with an embedded R package, and three TeX templates. Apply the package
 release baseline to package templates only.
