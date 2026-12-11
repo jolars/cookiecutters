@@ -37,7 +37,11 @@ them when they are introduced.
 
 ## Manuscript
 
-Run `task paper` to build `build/main.pdf` from `paper/main.tex`. Run
-`task arxiv` to build `build/arxiv.tar.gz` and preview it in `build/arxiv.pdf`.
+Run `task paper` to build `build/main.pdf` with XeLaTeX. Add bibliography
+entries to `paper/references.bib` and manuscript macros to `paper/macros.tex`.
+
+Run `task arxiv` to build `build/arxiv.tar.gz` and preview it in
+`build/arxiv.pdf`. Select XeLaTeX when submitting the archive.
+
 Keep manuscript inputs in `paper/`. Figures in the project's `figures/`
 directory can also be referenced as `../figures/` from the manuscript.

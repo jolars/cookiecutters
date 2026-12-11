@@ -15,7 +15,23 @@
     pkgs.fatou
 {% endif %}
     (pkgs.texlive.combine {
-      inherit (pkgs.texlive) scheme-small latexmk biber;
+      inherit (pkgs.texlive)
+        scheme-small
+        collection-xetex
+        latexmk
+        abstract
+        algorithmicx
+        algorithms
+        biber
+        biblatex
+        cleveref
+        csquotes
+        fontsetup
+        newcomputermodern
+        preprint
+        unicode-math
+        xurl
+        ;
     })
   ];
 

@@ -59,5 +59,13 @@ jobs:
       - uses: jolars/badness-action@v1
         with:
           lint: "false"
-      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-recommended
-      - run: latexmk -cd -pdf -interaction=nonstopmode -halt-on-error paper/main.tex
+{% raw %}
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ github.token }}
+          extra_nix_config: |
+            extra-substituters = https://devenv.cachix.org
+            extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
+      - run: nix profile install --accept-flake-config nixpkgs#devenv
+      - run: devenv shell -- task paper
+{% endraw %}

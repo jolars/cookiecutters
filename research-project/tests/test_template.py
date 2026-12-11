@@ -58,6 +58,8 @@ class TemplateTests(unittest.TestCase):
     def assert_research_scaffold(self, project):
         for filename in (
             "paper/main.tex",
+            "paper/macros.tex",
+            "paper/references.bib",
             "README.md",
             "TODO.md",
             "AGENTS.md",
@@ -162,6 +164,7 @@ class TemplateTests(unittest.TestCase):
             project_slug="robust-sparse",
             module_name="sparse_methods",
             description=description,
+            affiliation="Statistics & Data Science",
             research_question="When does p > n change the comparison?",
             python_version="3.14",
         )
@@ -176,6 +179,7 @@ class TemplateTests(unittest.TestCase):
         self.assertTrue((project / "src/sparse_methods/__init__.py").is_file())
         paper = (project / "paper/main.tex").read_text()
         self.assertIn(r"Robust \& Sparse\_Models: 50\% \{Pilot\}", paper)
+        self.assertIn(r"\affil{Statistics \& Data Science}", paper)
         self.assertIn("pkgs.python314", (project / "devenv.nix").read_text())
 
     def test_rejects_invalid_names(self):

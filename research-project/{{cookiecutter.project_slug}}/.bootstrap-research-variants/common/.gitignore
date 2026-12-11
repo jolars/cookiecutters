@@ -48,6 +48,7 @@ paper/*.pdf
 paper/*.run.xml
 paper/*.synctex.gz
 paper/*.toc
+paper/*.xdv
 
 # Task build outputs
 /build/

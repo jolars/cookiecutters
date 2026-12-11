@@ -13,23 +13,99 @@
 } -%}
 {%- for char in value -%}{{ escapes.get(char, char) }}{%- endfor -%}
 {%- endmacro -%}
-\documentclass[11pt]{article}
+% !TeX program = xelatex
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{xurl}
+\PassOptionsToPackage{dvipsnames}{xcolor}
 
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
+\documentclass[a4paper,english,11pt,twocolumn]{article}
+
+% Language
+\usepackage{babel}
+
+% Page layout
+\usepackage[
+  left=20mm,
+  right=20mm,
+  top=25mm,
+  bottom=30mm,
+  columnsep=9mm
+]{geometry}
+
+% Typography and mathematics
+\usepackage{mathtools,amsthm}
+\usepackage[default]{fontsetup}
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+
+\frenchspacing
+
+% Algorithms
+\usepackage{algorithm,algpseudocode}
+
+% Colours
+\usepackage{xcolor}
+
+% Figures and tables
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
 
-\title{ {{- tex(cookiecutter.project_name) -}} }
-\author{ {{- tex(cookiecutter.author_name) -}} }
+% Abstract
+\usepackage{abstract}
+
+\setlength{\absleftindent}{24mm}
+\setlength{\absrightindent}{24mm}
+
+\usepackage[]{authblk}
+
+\renewcommand\Affilfont{\itshape\small}
+\renewcommand\Authfont{\large}
+
+% Bibliography
+\usepackage{csquotes}
+\usepackage[backend=biber,maxbibnames=99,doi=true,url=true]{biblatex}
+
+\addbibresource{references.bib}
+
+% Hyperlinks and cross-references
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = black,
+  filecolor  = MidnightBlue,
+  citecolor  = MidnightBlue,
+  urlcolor   = MidnightBlue
+}
+
+\usepackage{cleveref}
+
+\input{macros}
+
+% Metadata
+\newcommand{\papertitle}{ {{- tex(cookiecutter.project_name) -}} }
+\newcommand{\paperauthor}{ {{- tex(cookiecutter.author_name) -}} }
+\title{\papertitle}
+\author{\paperauthor}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor}}
+{% if cookiecutter.affiliation %}
+\affil{ {{- tex(cookiecutter.affiliation) -}} }
+{% endif %}
 \date{\today}
 
 \begin{document}
-\maketitle
 
-\begin{abstract}
-  {{ tex(cookiecutter.description) }} Findings are pending.
-\end{abstract}
+\twocolumn[
+\maketitle
+\begin{onecolabstract}
+  \noindent {{ tex(cookiecutter.description) }} Findings are pending.
+\end{onecolabstract}
+\vspace{1em}
+]
+\saythanks
 
 \section{Introduction}
 
@@ -57,5 +133,7 @@ No results have been established.
 \section{Discussion}
 
 Conclusions and limitations will follow the investigation.
+
+\printbibliography
 
 \end{document}

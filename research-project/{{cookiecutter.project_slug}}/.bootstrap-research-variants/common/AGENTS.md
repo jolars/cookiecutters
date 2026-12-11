@@ -51,7 +51,7 @@ fatou format --check .
 panache format --check .
 panache lint .
 badness format --check .
-latexmk -cd -pdf -interaction=nonstopmode -halt-on-error paper/main.tex
+task paper
 ```
 
 {% if cookiecutter.language == 'julia' %}

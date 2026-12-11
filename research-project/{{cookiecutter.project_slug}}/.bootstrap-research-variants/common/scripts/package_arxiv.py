@@ -9,7 +9,7 @@ from pathlib import Path
 
 LATEXMK = [
     "latexmk",
-    "-pdf",
+    "-xelatex",
     "-recorder",
     "-interaction=nonstopmode",
     "-halt-on-error",
@@ -28,6 +28,9 @@ def recorded_inputs(directory, recorder):
 def submission_files(paper, compiled):
     """Map archive paths to inputs reported by the successful build."""
     files = {Path("main.tex"): paper / "main.tex"}
+    references = paper / "references.bib"
+    if references.is_file():
+        files[Path("references.bib")] = references
     figures = paper.parent / "figures"
     for source in recorded_inputs(paper, compiled / "main.fls"):
         if source.is_relative_to(compiled):
