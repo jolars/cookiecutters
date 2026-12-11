@@ -4,7 +4,16 @@
   packages = [
     pkgs.go-task
     (pkgs.texlive.combine {
-      inherit (pkgs.texlive) scheme-medium latexmk isomath;
+      inherit (pkgs.texlive)
+        scheme-medium
+        latexmk
+        cleveref
+        csquotes
+        isomath
+        preprint
+        upquote
+        xurl
+        ;
     })
     pkgs.badness
     pkgs.panache

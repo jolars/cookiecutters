@@ -6,14 +6,19 @@ on:
     paths:
       - "tex-poster/**"
       - ".github/workflows/test-tex-poster.yml"
+      - ".github/actions/setup-devenv/action.yml"
   pull_request:
     branches: [main, master]
     paths:
       - "tex-poster/**"
       - ".github/workflows/test-tex-poster.yml"
+      - ".github/actions/setup-devenv/action.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -37,3 +42,12 @@ jobs:
 
       - name: Verify output
         run: test -f /tmp/a-poster/Taskfile.yml
+
+      - uses: ./.github/actions/setup-devenv
+
+      - name: Smoke test in devenv
+        working-directory: /tmp/a-poster
+        run: |
+          git init -q
+          devenv shell -- task build
+          test -s build/main.pdf

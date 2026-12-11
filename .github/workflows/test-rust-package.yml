@@ -6,14 +6,19 @@ on:
     paths:
       - "rust-package/**"
       - ".github/workflows/test-rust-package.yml"
+      - ".github/actions/setup-devenv/action.yml"
   pull_request:
     branches: [main]
     paths:
       - "rust-package/**"
       - ".github/workflows/test-rust-package.yml"
+      - ".github/actions/setup-devenv/action.yml"
   schedule:
     - cron: "0 0 * * 0"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -42,6 +47,15 @@ jobs:
           test -f devenv.nix
           test -f Taskfile.yml
           test ! -e Makefile
-          cargo fmt --all -- --check
-          cargo clippy --all-targets --all-features -- -D warnings
-          cargo test --all-features
+
+      - uses: ./.github/actions/setup-devenv
+
+      - name: Smoke test in devenv
+        working-directory: /tmp/my-crate
+        run: |
+          git init -q
+          devenv shell -- bash -e -c '
+            cargo fmt --all -- --check
+            cargo clippy --all-targets --all-features -- -D warnings
+            task test
+          '

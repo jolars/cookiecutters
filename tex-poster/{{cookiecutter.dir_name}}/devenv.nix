@@ -4,7 +4,27 @@
   packages = [
     pkgs.go-task
     (pkgs.texlive.combine {
-      inherit (pkgs.texlive) scheme-medium latexmk biber beamerposter libertinus newtx inconsolata blindtext;
+      inherit (pkgs.texlive)
+        scheme-medium
+        latexmk
+        beamerposter
+        biber
+        biblatex
+        blindtext
+        figureversions
+        fontaxes
+        ifoddpage
+        inconsolata
+        libertinus
+        libertinus-type1
+        lipsum
+        logreq
+        newtx
+        sansmathaccent
+        type1cm
+        upquote
+        xurl
+        ;
     })
     pkgs.badness
     pkgs.panache

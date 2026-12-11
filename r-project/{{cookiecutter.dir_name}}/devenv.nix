@@ -24,7 +24,21 @@
     pkgs.go-task
     pkgs.python3
     (pkgs.texlive.combine {
-      inherit (pkgs.texlive) scheme-medium latexmk biber isomath;
+      inherit (pkgs.texlive)
+        scheme-medium
+        latexmk
+        biber
+        biblatex
+        cleveref
+        csquotes
+        csvsimple
+        isomath
+        logreq
+        preprint
+        translations
+        upquote
+        xurl
+        ;
     })
     pkgs.arity
     pkgs.badness

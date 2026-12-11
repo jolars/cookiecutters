@@ -6,14 +6,19 @@ on:
     paths:
       - "python-cpp-package/**"
       - ".github/workflows/test-python-cpp-package.yml"
+      - ".github/actions/setup-devenv/action.yml"
   pull_request:
     branches: [main, master]
     paths:
       - "python-cpp-package/**"
       - ".github/workflows/test-python-cpp-package.yml"
+      - ".github/actions/setup-devenv/action.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -35,17 +40,6 @@ jobs:
           cd /tmp
           cookiecutter --no-input "$GITHUB_WORKSPACE/python-cpp-package"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip uv
-          uv pip install --system pybind11 setuptools
-
-      - name: Install dependencies and build package
-        run: |
-          cd /tmp/mypkg
-          uv pip install --system -e .
-          uv pip install --system -e . --group dev
-
       - name: Verify baseline
         run: |
           cd /tmp/mypkg
@@ -58,12 +52,10 @@ jobs:
           test -f panache.toml
           test -f versionary.jsonc
 
-      - name: Run tests
-        run: |
-          cd /tmp/mypkg
-          pytest tests/ -v
+      - uses: ./.github/actions/setup-devenv
 
-      - name: Build documentation
+      - name: Smoke test in devenv
+        working-directory: /tmp/mypkg
         run: |
-          cd /tmp/mypkg
-          sphinx-build -M html docs/source docs/build
+          git init -q
+          devenv shell -- task test docs

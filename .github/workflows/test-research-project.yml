@@ -6,11 +6,13 @@ on:
     paths:
       - "research-project/**"
       - ".github/workflows/test-research-project.yml"
+      - ".github/actions/setup-devenv/action.yml"
   pull_request:
     branches: [main]
     paths:
       - "research-project/**"
       - ".github/workflows/test-research-project.yml"
+      - ".github/actions/setup-devenv/action.yml"
   schedule:
     - cron: "0 0 * * 0"
   workflow_dispatch:
@@ -28,3 +30,47 @@ jobs:
           python-version: "3.x"
       - run: python -m pip install cookiecutter
       - run: python research-project/tests/test_template.py
+
+  smoke:
+    name: devenv smoke test (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: Python
+            language: python
+            use_rust: "no"
+          - variant: Python with Rust
+            language: python
+            use_rust: "yes"
+          - variant: R
+            language: r
+            use_rust: "no"
+          - variant: Julia
+            language: julia
+            use_rust: "no"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: python -m pip install cookiecutter
+
+      - name: Generate project
+        env:
+          RESEARCH_LANGUAGE: ${{ matrix.language }}
+          USE_RUST: ${{ matrix.use_rust }}
+        run: |
+          cookiecutter --no-input --output-dir "$RUNNER_TEMP" "$GITHUB_WORKSPACE/research-project" \
+            language="$RESEARCH_LANGUAGE" use_rust="$USE_RUST"
+
+      - uses: ./.github/actions/setup-devenv
+
+      - name: Run tests and build the arXiv bundle
+        working-directory: ${{ runner.temp }}/research-project
+        run: |
+          git init -q
+          devenv shell -- task test arxiv
+          test -s build/arxiv.pdf
+          tar -tzf build/arxiv.tar.gz | grep -Fx main.tex
