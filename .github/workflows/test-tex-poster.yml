@@ -1,4 +1,4 @@
-name: tex_poster
+name: tex-poster
 
 on:
   push:

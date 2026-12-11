@@ -1,15 +1,15 @@
-name: tex_article
+name: tex-article
 
 on:
   push:
     branches: [main, master]
     paths:
-      - "tex_article/**"
+      - "tex-article/**"
       - ".github/workflows/test-tex-article.yml"
   pull_request:
     branches: [main, master]
     paths:
-      - "tex_article/**"
+      - "tex-article/**"
       - ".github/workflows/test-tex-article.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
@@ -33,7 +33,7 @@ jobs:
       - name: Generate project
         run: |
           cd /tmp
-          cookiecutter --no-input "$GITHUB_WORKSPACE/tex_article"
+          cookiecutter --no-input "$GITHUB_WORKSPACE/tex-article"
 
       - name: Verify output
         run: |

@@ -16,7 +16,7 @@ Each directory with a `cookiecutter.json` defines an independent template. See
 ## Editing templates
 
 - Template files live under the rendered directory whose name is a Jinja2
-  expression, e.g. `python_package/{{cookiecutter.dir_name}}/pyproject.toml`.
+  expression, e.g. `python-package/{{cookiecutter.dir_name}}/pyproject.toml`.
   Quote these paths in the shell (the `{{ }}` braces are glob/brace-expansion
   bait).
 - Check the rendered directory name in the template you're editing. Most use
@@ -32,7 +32,7 @@ Each directory with a `cookiecutter.json` defines an independent template. See
   compiled objects, and often `.github/*` or `.github/workflows/*`) that are
   copied verbatim. Files matching these are NOT Jinja2-rendered, so cookiecutter
   variables inside them stay literal—keep that in mind when adding such files.
-- `python_cpp_package` uses the `jinja2_time` extension to compute its `year`.
+- `python-cpp-package` uses the `jinja2_time` extension to compute its `year`.
   Update hardcoded years when editing other templates that use a year.
 
 ## Testing a template
@@ -45,11 +45,11 @@ cookiecutter --no-input /home/jola/.cookiecutters/<template_name>
 ```
 
 `--no-input` uses the defaults from `cookiecutter.json`. For
-`python_cpp_package` you also need `pip install jinja2-time` (or run it from an
+`python-cpp-package` you also need `pip install jinja2-time` (or run it from an
 environment that has it). After a change, regenerate and inspect the output dir
 to confirm Jinja2 renders cleanly and filenames came out as expected.
 
-The `python_cpp_package` CI goes further than generation: it installs the
+The `python-cpp-package` CI goes further than generation: it installs the
 generated package with `uv pip install -e .`, runs `pytest tests/ -v`, and
 builds docs with `sphinx-build -M html docs/source docs/build`. The Rust test
 runs formatting, Clippy, and Cargo tests. If you change either template, run

@@ -1,15 +1,15 @@
-name: python_cpp_package
+name: python-cpp-package
 
 on:
   push:
     branches: [main, master]
     paths:
-      - "python_cpp_package/**"
+      - "python-cpp-package/**"
       - ".github/workflows/test-python-cpp-package.yml"
   pull_request:
     branches: [main, master]
     paths:
-      - "python_cpp_package/**"
+      - "python-cpp-package/**"
       - ".github/workflows/test-python-cpp-package.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
@@ -33,7 +33,7 @@ jobs:
       - name: Generate project
         run: |
           cd /tmp
-          cookiecutter --no-input "$GITHUB_WORKSPACE/python_cpp_package"
+          cookiecutter --no-input "$GITHUB_WORKSPACE/python-cpp-package"
 
       - name: Install dependencies
         run: |

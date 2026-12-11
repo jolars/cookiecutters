@@ -1,15 +1,15 @@
-name: r_project
+name: r-project
 
 on:
   push:
     branches: [main, master]
     paths:
-      - "r_project/**"
+      - "r-project/**"
       - ".github/workflows/test-r-project.yml"
   pull_request:
     branches: [main, master]
     paths:
-      - "r_project/**"
+      - "r-project/**"
       - ".github/workflows/test-r-project.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
@@ -33,7 +33,7 @@ jobs:
       - name: Generate project
         run: |
           cd /tmp
-          cookiecutter --no-input "$GITHUB_WORKSPACE/r_project"
+          cookiecutter --no-input "$GITHUB_WORKSPACE/r-project"
 
       - name: Verify output
         run: |

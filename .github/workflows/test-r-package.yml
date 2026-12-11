@@ -1,15 +1,15 @@
-name: r_package
+name: r-package
 
 on:
   push:
     branches: [main]
     paths:
-      - "r_package/**"
+      - "r-package/**"
       - ".github/workflows/test-r-package.yml"
   pull_request:
     branches: [main]
     paths:
-      - "r_package/**"
+      - "r-package/**"
       - ".github/workflows/test-r-package.yml"
   schedule:
     - cron: "0 0 * * 0"
@@ -30,7 +30,7 @@ jobs:
         run: pip install cookiecutter
 
       - name: Generate project
-        run: cookiecutter --no-input --output-dir /tmp "$GITHUB_WORKSPACE/r_package"
+        run: cookiecutter --no-input --output-dir /tmp "$GITHUB_WORKSPACE/r-package"
 
       - name: Check generated project
         working-directory: /tmp/rpkg

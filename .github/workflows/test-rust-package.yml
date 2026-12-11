@@ -1,15 +1,15 @@
-name: rust_package
+name: rust-package
 
 on:
   push:
     branches: [main]
     paths:
-      - "rust_package/**"
+      - "rust-package/**"
       - ".github/workflows/test-rust-package.yml"
   pull_request:
     branches: [main]
     paths:
-      - "rust_package/**"
+      - "rust-package/**"
       - ".github/workflows/test-rust-package.yml"
   schedule:
     - cron: "0 0 * * 0"
@@ -30,7 +30,7 @@ jobs:
         run: pip install cookiecutter
 
       - name: Generate project
-        run: cookiecutter --no-input --output-dir /tmp "$GITHUB_WORKSPACE/rust_package"
+        run: cookiecutter --no-input --output-dir /tmp "$GITHUB_WORKSPACE/rust-package"
 
       - name: Check generated project
         working-directory: /tmp/my-crate

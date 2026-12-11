@@ -7,15 +7,15 @@ for the complete repository guidance before editing a template.
 
 The maintained package templates are:
 
-- `rust_package`
-- `julia_package`
-- `python_package`
-- `python_cpp_package`
-- `r_package`
+- `rust-package`
+- `julia-package`
+- `python-package`
+- `python-cpp-package`
+- `r-package`
 
 They share a baseline built around devenv, GitHub Actions, Renovate, Panache,
 Versionary, and `AGENTS.md`. The repository also contains `research-project`
-for R, Python, or Julia investigations with a manuscript, `r_project` for
+for R, Python, or Julia investigations with a manuscript, `r-project` for
 research with an embedded R package, and three TeX templates. Apply the package
 release baseline to package templates only.
 

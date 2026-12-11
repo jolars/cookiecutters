@@ -19,15 +19,15 @@ Run the commands below from the directory where you want the new project.
 
 | Project | Command |
 | --- | --- |
-| Python package | `cookiecutter python_package` |
-| Python package with C++ | `cookiecutter python_cpp_package` |
-| Rust package | `cookiecutter rust_package` |
-| Julia package | `cookiecutter julia_package` |
-| R package | `cookiecutter r_package` |
+| Python package | `cookiecutter python-package` |
+| Python package with C++ | `cookiecutter python-cpp-package` |
+| Rust package | `cookiecutter rust-package` |
+| Julia package | `cookiecutter julia-package` |
+| R package | `cookiecutter r-package` |
 | R, Python, or Julia investigation with a manuscript | `cookiecutter research-project` |
-| Reproducible project with an embedded R package | `cookiecutter r_project` |
-| Standalone LaTeX article | `cookiecutter tex_article` |
-| Slides or poster | `cookiecutter tex_presentation` or `cookiecutter tex-poster` |
+| Reproducible project with an embedded R package | `cookiecutter r-project` |
+| Standalone LaTeX article | `cookiecutter tex-article` |
+| Slides or poster | `cookiecutter tex-presentation` or `cookiecutter tex-poster` |
 
 The commands prompt for project details. `cookiecutter --list-installed` lists
 available templates. On Johan's NixOS machines, `cc` is an alias for

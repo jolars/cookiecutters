@@ -1,15 +1,15 @@
-name: tex_presentation
+name: tex-presentation
 
 on:
   push:
     branches: [main, master]
     paths:
-      - "tex_presentation/**"
+      - "tex-presentation/**"
       - ".github/workflows/test-tex-presentation.yml"
   pull_request:
     branches: [main, master]
     paths:
-      - "tex_presentation/**"
+      - "tex-presentation/**"
       - ".github/workflows/test-tex-presentation.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
@@ -33,7 +33,7 @@ jobs:
       - name: Generate project
         run: |
           cd /tmp
-          cookiecutter --no-input "$GITHUB_WORKSPACE/tex_presentation"
+          cookiecutter --no-input "$GITHUB_WORKSPACE/tex-presentation"
 
       - name: Verify output
         run: |
