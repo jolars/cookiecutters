@@ -45,6 +45,12 @@ Every generated project has a `Taskfile.yml`. Enter `devenv shell` and run
 `task paper` to build the manuscript or `task arxiv` to build and verify
 `build/arxiv.tar.gz` and generate a preview at `build/arxiv.pdf`.
 
+The **Update devenv lockfile** workflow runs on the first of each month at
+04:23 UTC. It opens or updates a pull request when `devenv update` changes
+`devenv.lock`. Enable **Allow GitHub Actions to create and approve pull
+requests** under the repository's **Settings → Actions → General → Workflow
+permissions**. You can also run the workflow manually from the Actions tab.
+
 All templates use Panache for Markdown. Julia projects use Fatou and R
 projects use Arity to format source code.
 
