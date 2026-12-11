@@ -26,7 +26,6 @@ Run the commands below from the directory where you want the new project.
   | R package                                           | `cookiecutter r-package`                                     |
   | R, Python, or Julia investigation with a manuscript | `cookiecutter research-project`                              |
   | Reproducible project with an embedded R package     | `cookiecutter r-project`                                     |
-  | Standalone LaTeX article                            | `cookiecutter tex-article`                                   |
   | Slides or poster                                    | `cookiecutter tex-presentation` or `cookiecutter tex-poster` |
 
 The commands prompt for project details. `cookiecutter --list-installed` lists
