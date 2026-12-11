@@ -1,5 +1,7 @@
 flavor = "gfm"
 
+extend-exclude = [".devenv/", "CHANGELOG.md", "docs/_build/"]
+
 [formatters]
 python = "ruff"
 toml = "taplo"

@@ -33,7 +33,7 @@
 ^Meta$
 ^_libs$
 ^patches$
-^air\.toml$
+^arity\.toml$
 ^node_modules$
 ^\.releaserc\.json$
 ^\.clang-format$

@@ -6,6 +6,7 @@
 
 {
   packages = [
+    pkgs.fatou
     pkgs.panache
     pkgs.quartoMinimal
     pkgs.taplo
@@ -67,10 +68,17 @@
     };
   };
 
+  git-hooks.hooks.fatou = {
+    enable = true;
+    entry = "${pkgs.fatou}/bin/fatou format --check --force-exclude";
+    files = "\\.jl$";
+    language = "system";
+  };
+
   git-hooks.hooks.panache-format = {
     enable = true;
-    entry = "panache format";
-    files = "\\.(md|qmd|Rmd)$";
+    entry = "panache format --force-exclude";
+    files = "\\.(md|markdown|qmd|[rR]md|[rR]markdown)$";
     language = "system";
   };
 }

@@ -7,7 +7,7 @@
 {
   packages = [
     pkgs.bashInteractive
-    pkgs.air-formatter
+    pkgs.arity
     pkgs.panache
     pkgs.quartoMinimal
   ];
@@ -106,7 +106,7 @@
       description = "Format source and documentation";
       cwd = config.devenv.root;
       exec = ''
-        air format .
+        arity format .
         panache format .
       '';
     };
@@ -115,7 +115,7 @@
       description = "Check source and documentation formatting";
       cwd = config.devenv.root;
       exec = ''
-        air format --check .
+        arity format --check .
         panache format --check .
       '';
     };
@@ -124,7 +124,7 @@
       description = "Lint source and documentation";
       cwd = config.devenv.root;
       exec = ''
-        air format --check .
+        arity format --check .
         panache lint .
       '';
     };
@@ -156,17 +156,17 @@
   };
 
   git-hooks.hooks = {
-    air = {
+    arity = {
       enable = true;
-      entry = "air format --check";
-      files = "\\.(r|R)$";
+      entry = "${pkgs.arity}/bin/arity format --check --force-exclude";
+      files = "(^|/)(DESCRIPTION|[^/]*\\.[rR])$";
       language = "system";
     };
 
     panache-format = {
       enable = true;
-      entry = "panache format";
-      files = "\\.(md|qmd|Rmd)$";
+      entry = "panache format --force-exclude";
+      files = "\\.(md|markdown|qmd|[rR]md|[rR]markdown)$";
       language = "system";
     };
   };

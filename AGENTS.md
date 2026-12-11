@@ -75,7 +75,7 @@ consistency:
   `devenv tasks list` to discover commands and `devenv tasks run project:test`
   to run a task. Python documentation previews use `devenv up docs`.
 - `uv` for Python dependency/install management.
-- Formatting config shipped per language: `air.toml` (R), `badness.toml`
+- Formatting config shipped per language: `arity.toml` (R), `badness.toml`
   and `.texlabroot` (LaTeX), `ruff` (Python).
 - Documentation via Sphinx (Python) or Documenter.jl (Julia).
 - Panache for Markdown formatting and linting, Versionary for releases, and a

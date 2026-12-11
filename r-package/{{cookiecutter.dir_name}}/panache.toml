@@ -1,10 +1,10 @@
-flavor = "rmarkdown"
+flavor = "gfm"
 
-extend-exclude = ["README.md"]
-
-[flavor-overrides]
-"AGENTS.md" = "gfm"
-"NEWS.md" = "gfm"
+extend-exclude = [".devenv/", "README.md", "docs/", "tests/testthat/_snaps/"]
 
 [formatters]
-r = "air"
+r = "arity"
+
+[formatters.arity]
+cmd = "arity"
+args = ["format", "-"]

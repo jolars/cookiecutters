@@ -68,8 +68,8 @@
     };
     panache = {
       enable = true;
-      entry = "panache format";
-      files = "\\.md$";
+      entry = "panache format --force-exclude";
+      files = "\\.(md|markdown|qmd|[rR]md|[rR]markdown)$";
       language = "system";
     };
   };

@@ -36,9 +36,12 @@ skills use the same checkout. Pull template updates there with
 `git -C ~/.cookiecutters pull --ff-only`.
 
 Package templates share a baseline built around devenv, GitHub Actions,
-Renovate, Panache, Versionary, and `AGENTS.md`. The research template includes a
+Renovate, Versionary, and `AGENTS.md`. The research template includes a
 LaTeX manuscript, a research plan, and optional Rust bindings for Python. Follow
 the generated `AGENTS.md` or README for the project's setup and checks.
+
+All templates use Panache for Markdown. Julia projects use Fatou and R
+projects use Arity to format source code.
 
 The standalone LaTeX templates and `r-project` use Badness to format LaTeX
 and BibTeX. After initializing Git, enter `devenv shell` to install the

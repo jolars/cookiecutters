@@ -80,8 +80,8 @@
 
     panache-format = {
       enable = true;
-      entry = "panache format";
-      files = "\\.(md|qmd|Rmd)$";
+      entry = "panache format --force-exclude";
+      files = "\\.(md|markdown|qmd|[rR]md|[rR]markdown)$";
       language = "system";
     };
   };

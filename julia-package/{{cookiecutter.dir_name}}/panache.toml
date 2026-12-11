@@ -1,4 +1,6 @@
 flavor = "gfm"
 
+extend-exclude = [".devenv/", "CHANGELOG.md", "docs/build/", "docs/site/", "docs/src/CHANGELOG.md"]
+
 [formatters]
 toml = "taplo"

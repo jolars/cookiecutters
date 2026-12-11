@@ -20,7 +20,7 @@ The individual checks are:
 ```bash
 Rscript -e 'devtools::test()'
 Rscript -e 'devtools::check()'
-air format --check .
+arity format --check .
 panache format --check .
 panache lint .
 ```

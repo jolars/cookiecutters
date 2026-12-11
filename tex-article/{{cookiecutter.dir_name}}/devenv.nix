@@ -1,7 +1,17 @@
 { pkgs, ... }:
 
 {
-  packages = [ pkgs.badness ];
+  packages = [
+    pkgs.badness
+    pkgs.panache
+  ];
+
+  git-hooks.hooks.panache-format = {
+    enable = true;
+    entry = "${pkgs.panache}/bin/panache format --force-exclude";
+    files = "\\.(md|markdown|qmd|[rR]md|[rR]markdown)$";
+    language = "system";
+  };
 
   git-hooks.hooks.badness = {
     enable = true;

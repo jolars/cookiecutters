@@ -1,5 +1,7 @@
 flavor = "gfm"
 
+extend-exclude = [".devenv/", "CHANGELOG.md", "target/"]
+
 [formatters]
 rust = "rustfmt"
 toml = "taplo"

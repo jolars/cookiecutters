@@ -11,7 +11,7 @@ module {{cookiecutter.project_slug}}
 Print `"Hello, World!"`.
 """
 function helloworld()
-  println("Hello, World!")
+    println("Hello, World!")
 end
 
 export helloworld

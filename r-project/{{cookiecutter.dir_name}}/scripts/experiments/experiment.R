@@ -13,4 +13,4 @@ yhat <- predict(model)
 
 results <- tibble(x = dataset$x, y = dataset$y, yhat = yhat)
 
-write_csv(results, results_path("results.csv")
+write_csv(results, results_path("results.csv"))

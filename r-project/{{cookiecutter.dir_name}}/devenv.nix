@@ -20,7 +20,25 @@
 
   languages.cplusplus.enable = true;
 
-  packages = [ pkgs.badness ];
+  packages = [
+    pkgs.arity
+    pkgs.badness
+    pkgs.panache
+  ];
+
+  git-hooks.hooks.panache-format = {
+    enable = true;
+    entry = "${pkgs.panache}/bin/panache format --force-exclude";
+    files = "\\.(md|markdown|qmd|[rR]md|[rR]markdown)$";
+    language = "system";
+  };
+
+  git-hooks.hooks.arity = {
+    enable = true;
+    entry = "${pkgs.arity}/bin/arity format --force-exclude";
+    files = "(^|/)(DESCRIPTION|[^/]*\\.[rR])$";
+    language = "system";
+  };
 
   git-hooks.hooks.badness = {
     enable = true;

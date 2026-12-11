@@ -1,5 +1,10 @@
 flavor = "gfm"
 
+extend-exclude = [".devenv/", "CHANGELOG.md", "docs/build/", "docs/_build/"]
+
+[flavors]
+myst = ["docs/source/**/*.md"]
+
 [formatters]
 cpp = "clang-format"
 python = "ruff"

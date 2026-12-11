@@ -53,6 +53,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: jolars/arity-action@v1
+        with:
+          lint: "false"
       - uses: jolars/panache-action@v1
 
   versionary:

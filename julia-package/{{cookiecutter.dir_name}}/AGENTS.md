@@ -13,6 +13,7 @@ change:
 ```bash
 devenv tasks run project:test
 devenv tasks run project:docs
+fatou format --check .
 panache format --check .
 panache lint .
 ```
