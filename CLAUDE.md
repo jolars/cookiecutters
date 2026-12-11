@@ -7,14 +7,11 @@ code in this repository.
 
 A collection of [cookiecutter](https://cookiecutter.readthedocs.io/) templates
 for scaffolding the author's own project types: Rust, Python, Julia, Python/C++
-and R packages; reproducible R projects; and LaTeX articles, posters, and
-presentations. There is no application code in this repository—the "source" is
-the templates themselves.
+and R packages, reproducible research projects, and LaTeX articles, posters, and
+presentations.
 
-Each top-level directory is one independent template: `rust_package/`,
-`python_package/`, `python_cpp_package/`, `julia_package/`, `r_package/`,
-`r_project/`, `tex_article/`, `tex-poster/`, and `tex_presentation/`. Each
-contains a `cookiecutter.json` and a single rendered directory.
+Each directory with a `cookiecutter.json` defines an independent template. See
+`README.md` for the template inventory.
 
 ## Editing templates
 
@@ -22,28 +19,25 @@ contains a `cookiecutter.json` and a single rendered directory.
   expression, e.g. `python_package/{{cookiecutter.dir_name}}/pyproject.toml`.
   Quote these paths in the shell (the `{{ }}` braces are glob/brace-expansion
   bait).
-- **The rendered directory is `{{cookiecutter.dir_name}}` for every template
-  except `tex-poster`, which uses `{{cookiecutter.slug}}`.** Don't assume the
-  variable name; check the template you're editing.
+- Check the rendered directory name in the template you're editing. Most use
+  `{{cookiecutter.dir_name}}`. `tex-poster` uses `{{cookiecutter.slug}}`, and
+  `research_project` uses `{{cookiecutter.project_slug}}`.
 - File and directory names, not just file contents, are rendered—e.g.
   `{{cookiecutter.project_slug}}.tex`.
 - Untracked leftover directories like `{{cookiecutter.slug}}/` or
   `{{cookiecutter.project_name}}/` exist inside some templates from past
   renames. They are git-ignored cruft; the live template is whatever
-  `git ls-files` tracks (always the `dir_name`/`slug` dir above). Edit only the
-  tracked directory.
+  `git ls-files` tracks. Edit only the tracked directory.
 - `_copy_without_render` in each `cookiecutter.json` lists globs (PDFs, images,
   compiled objects, and often `.github/*` or `.github/workflows/*`) that are
   copied verbatim. Files matching these are NOT Jinja2-rendered, so cookiecutter
   variables inside them stay literal—keep that in mind when adding such files.
-- `python_cpp_package` is the only template using the `jinja2_time` extension
-  (for `{% now %}`), so its `year` is computed; other templates hardcode the
-  year string and need periodic bumping.
+- `python_cpp_package` uses the `jinja2_time` extension to compute its `year`.
+  Update hardcoded years when editing other templates that use a year.
 
 ## Testing a template
 
-Templates are validated by generating them; there are no unit tests. Always
-generate into a throwaway dir, never the repo:
+Validate templates by generating them into a temporary directory.
 
 ```fish
 cd /tmp
@@ -68,6 +62,9 @@ path-filtered to that template's directory (plus a weekly schedule and manual
 dispatch). A change to one template only triggers its own workflow—so verify the
 generation locally for the template you touched rather than relying on CI to
 cover siblings.
+
+Run `python3 research_project/tests/test_template.py` from the repository root
+to check the research variants. The suite renders into temporary directories.
 
 ## Conventions baked into the generated projects
 

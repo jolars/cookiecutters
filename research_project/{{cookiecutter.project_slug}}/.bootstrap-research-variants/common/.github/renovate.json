@@ -1,0 +1,19 @@
+{% set managers = ["github-actions"] %}
+{% set paths = [".github/**"] %}
+{% if cookiecutter.language == "python" %}
+{% set managers = managers + ["pep621"] %}
+{% set paths = paths + ["pyproject.toml"] %}
+{% if cookiecutter.__with_rust == "yes" %}
+{% set managers = managers + ["cargo"] %}
+{% set paths = paths + ["Cargo.toml"] %}
+{% endif %}
+{% elif cookiecutter.language == "julia" %}
+{% set managers = managers + ["julia"] %}
+{% set paths = paths + ["Project.toml"] %}
+{% endif %}
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>jolars/renovate-config"],
+  "enabledManagers": {{ managers | tojson }},
+  "includePaths": {{ paths | tojson }}
+}

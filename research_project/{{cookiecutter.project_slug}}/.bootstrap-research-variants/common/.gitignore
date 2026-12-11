@@ -1,0 +1,50 @@
+{% if cookiecutter.language == 'python' %}
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+*.pyd
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+{% if cookiecutter.__with_rust == 'yes' %}
+target/
+{% endif %}
+{% elif cookiecutter.language == 'r' %}
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+{% else %}
+*.cov
+*.mem
+LocalPreferences.toml
+{% endif %}
+
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+.direnv/
+.pre-commit-config.yaml
+result
+result-*
+
+data/
+outputs/
+
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.run.xml
+paper/*.synctex.gz
+paper/*.toc

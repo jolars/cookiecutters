@@ -14,9 +14,10 @@ The maintained package templates are:
 - `r_package`
 
 They share a baseline built around devenv, GitHub Actions, Renovate, Panache,
-Versionary, and `AGENTS.md`. The repository also contains an R research-project
-template and three TeX templates. Keep the package release baseline scoped to
-package templates.
+Versionary, and `AGENTS.md`. The repository also contains `research_project`
+for R, Python, or Julia investigations with a manuscript, `r_project` for
+research with an embedded R package, and three TeX templates. Apply the package
+release baseline to package templates only.
 
 Each template has its own `cookiecutter.json` and generated-directory
 expression. Inspect those files rather than assuming variable names. Preserve

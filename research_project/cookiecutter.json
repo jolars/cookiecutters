@@ -1,0 +1,20 @@
+{
+  "project_name": "Research Project",
+  "project_slug": "{{ cookiecutter.project_name | lower | replace(' ', '-') | replace('_', '-') }}",
+  "language": ["python", "r", "julia"],
+  "module_name": "{% if cookiecutter.language == 'julia' %}{{ cookiecutter.project_slug.split('-') | map('capitalize') | join }}{% else %}{{ cookiecutter.project_slug | replace('-', '_') }}{% endif %}",
+  "description": "A reproducible research project.",
+  "research_question": "Which assumptions determine the behavior of the method under study?",
+  "author_name": "Johan Larsson",
+  "python_version": ["3.13", "3.14", "3.12"],
+  "use_rust": ["yes", "no"],
+  "__with_rust": "{{ 'yes' if cookiecutter.language == 'python' and cookiecutter.use_rust == 'yes' else 'no' }}",
+  "__source_path": "{% if cookiecutter.language == 'r' %}R/{% elif cookiecutter.language == 'julia' %}src/{{ cookiecutter.module_name }}.jl{% else %}src/{{ cookiecutter.module_name }}/{% endif %}",
+  "_jinja2_env_vars": {"trim_blocks": true},
+  "__prompts__": {
+    "language": "Research language",
+    "module_name": "Module name (Python and Julia)",
+    "python_version": "Python version (Python only)",
+    "use_rust": "Use Rust bindings (Python only)"
+  }
+}

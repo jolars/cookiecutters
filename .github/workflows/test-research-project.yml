@@ -1,0 +1,30 @@
+name: research_project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research_project/**"
+      - ".github/workflows/test-research-project.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "research_project/**"
+      - ".github/workflows/test-research-project.yml"
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: python -m pip install cookiecutter
+      - run: python research_project/tests/test_template.py

@@ -1,0 +1,61 @@
+{% macro tex(value) -%}
+{%- set escapes = {
+  '\\': '\\textbackslash{}',
+  '{': '\\{',
+  '}': '\\}',
+  '$': '\\$',
+  '&': '\\&',
+  '#': '\\#',
+  '%': '\\%',
+  '_': '\\_',
+  '~': '\\textasciitilde{}',
+  '^': '\\textasciicircum{}'
+} -%}
+{%- for char in value -%}{{ escapes.get(char, char) }}{%- endfor -%}
+{%- endmacro -%}
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{ {{- tex(cookiecutter.project_name) -}} }
+\author{ {{- tex(cookiecutter.author_name) -}} }
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  {{ tex(cookiecutter.description) }} Findings are pending.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Research question.}
+
+{{ tex(cookiecutter.research_question) }}
+
+\section{Problem Setup}
+
+The assumptions, notation, and scope remain to be specified.
+
+\section{Approach}
+
+The proposed method and comparison baseline remain to be specified.
+
+\section{Evaluation Plan}
+
+The first controlled case, evaluation criteria, and evidence that would
+challenge the hypothesis remain to be specified.
+
+\section{Results}
+
+No results have been established.
+
+\section{Discussion}
+
+Conclusions and limitations will follow the investigation.
+
+\end{document}
