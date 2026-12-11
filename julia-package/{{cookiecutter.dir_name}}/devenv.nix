@@ -6,6 +6,7 @@
 
 {
   packages = [
+    pkgs.go-task
     pkgs.fatou
     pkgs.panache
     pkgs.quartoMinimal

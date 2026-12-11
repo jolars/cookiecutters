@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  test:
+    desc: Run the tests.
+    cmds:
+      - devenv tasks run project:test
+
+  format:
+    desc: Format the project.
+    cmds:
+      - devenv tasks run project:format
+
+  docs:
+    desc: Build the documentation.
+    cmds:
+      - devenv tasks run project:docs
+
+  check:
+    desc: Run the project checks.
+    cmds:
+      - devenv tasks run project:check

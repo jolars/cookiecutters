@@ -2,6 +2,10 @@
 
 {
   packages = [
+    pkgs.go-task
+    (pkgs.texlive.combine {
+      inherit (pkgs.texlive) scheme-medium latexmk moloch;
+    })
     pkgs.badness
     pkgs.panache
   ];

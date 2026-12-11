@@ -48,3 +48,6 @@ paper/*.pdf
 paper/*.run.xml
 paper/*.synctex.gz
 paper/*.toc
+
+# Task build outputs
+/build/

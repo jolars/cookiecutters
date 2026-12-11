@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build the package.
+    cmds:
+      - devenv tasks run project:build
+
+  test:
+    desc: Run the tests.
+    cmds:
+      - devenv tasks run project:test
+
+  docs:
+    desc: Build the documentation.
+    cmds:
+      - devenv tasks run project:docs
+
+  check:
+    desc: Run the project checks.
+    cmds:
+      - devenv tasks run project:check

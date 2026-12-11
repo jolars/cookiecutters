@@ -313,3 +313,6 @@ TSWLatexianTemp*
 # devenv
 /.devenv/
 /.pre-commit-config.yaml
+
+# Task build outputs
+/build/

@@ -2,17 +2,20 @@
 
 {
   packages = [
+    pkgs.go-task
     pkgs.badness
     pkgs.panache
 {% if cookiecutter.language == 'python' %}
     pkgs.ruff
 {% elif cookiecutter.language == 'r' %}
+    pkgs.python3
     pkgs.arity
 {% else %}
+    pkgs.python3
     pkgs.fatou
 {% endif %}
     (pkgs.texlive.combine {
-      inherit (pkgs.texlive) scheme-small latexmk;
+      inherit (pkgs.texlive) scheme-small latexmk biber;
     })
   ];
 

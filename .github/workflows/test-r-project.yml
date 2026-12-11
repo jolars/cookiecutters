@@ -41,4 +41,6 @@ jobs:
           test -f devenv.nix
           test -f devenv.yaml
           test -f .envrc
+          test -f Taskfile.yml
+          test -f scripts/package_arxiv.py
           test ! -e Makefile

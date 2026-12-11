@@ -6,6 +6,7 @@
 
 {
   packages = [
+    pkgs.go-task
     pkgs.panache
     pkgs.ruff
     pkgs.taplo

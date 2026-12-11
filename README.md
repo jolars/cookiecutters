@@ -40,6 +40,11 @@ Renovate, Versionary, and `AGENTS.md`. The research template includes a
 LaTeX manuscript, a research plan, and optional Rust bindings for Python. Follow
 the generated `AGENTS.md` or README for the project's setup and checks.
 
+Every generated project has a `Taskfile.yml`. Enter `devenv shell` and run
+`task --list` to see the available commands. For research projects, run
+`task paper` to build the manuscript or `task arxiv` to build and verify
+`build/arxiv.tar.gz` and generate a preview at `build/arxiv.pdf`.
+
 All templates use Panache for Markdown. Julia projects use Fatou and R
 projects use Arity to format source code.
 

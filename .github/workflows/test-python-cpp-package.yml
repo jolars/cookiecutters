@@ -52,7 +52,7 @@ jobs:
           test -f AGENTS.md
           test -f devenv.yaml
           test -f devenv.nix
-          test ! -e Taskfile.yml
+          test -f Taskfile.yml
           test ! -e Makefile
           test ! -e docs/Makefile
           test -f panache.toml

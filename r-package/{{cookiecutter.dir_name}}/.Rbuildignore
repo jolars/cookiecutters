@@ -53,3 +53,4 @@
 ^panache\.toml$
 ^versionary\.jsonc$
 ^\.versionary-manifest\.json$
+^Taskfile\.yml$

@@ -7,6 +7,7 @@
 {
   # https://devenv.sh/packages/
   packages = [
+    pkgs.go-task
     pkgs.bashInteractive
     pkgs.cmake
     pkgs.clang-tools

@@ -36,7 +36,4 @@ jobs:
           cookiecutter --no-input "$GITHUB_WORKSPACE/tex-poster"
 
       - name: Verify output
-        run: |
-          cd /tmp
-          ls -la
-          find . -maxdepth 1 -type d ! -name "." ! -name ".." | grep -q .
+        run: test -f /tmp/a-poster/Taskfile.yml

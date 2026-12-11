@@ -64,6 +64,8 @@ class TemplateTests(unittest.TestCase):
             "devenv.nix",
             "devenv.yaml",
             "panache.toml",
+            "Taskfile.yml",
+            "scripts/package_arxiv.py",
             ".github/workflows/ci.yml",
         ):
             with self.subTest(filename=filename):

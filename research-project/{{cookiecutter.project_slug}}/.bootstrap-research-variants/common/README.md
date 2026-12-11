@@ -34,3 +34,10 @@ build.
 Record seeds, parameters, input provenance, and commands with each experiment.
 Keep large datasets and generated outputs out of Git; document how to reproduce
 them when they are introduced.
+
+## Manuscript
+
+Run `task paper` to build `build/main.pdf` from `paper/main.tex`. Run
+`task arxiv` to build `build/arxiv.tar.gz` and preview it in `build/arxiv.pdf`.
+Keep manuscript inputs in `paper/`. Figures in the project's `figures/`
+directory can also be referenced as `../figures/` from the manuscript.

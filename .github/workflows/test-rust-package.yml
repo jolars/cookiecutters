@@ -40,7 +40,7 @@ jobs:
           test -f versionary.jsonc
           test -f devenv.yaml
           test -f devenv.nix
-          test ! -e Taskfile.yml
+          test -f Taskfile.yml
           test ! -e Makefile
           cargo fmt --all -- --check
           cargo clippy --all-targets --all-features -- -D warnings

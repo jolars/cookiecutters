@@ -21,6 +21,11 @@
   languages.cplusplus.enable = true;
 
   packages = [
+    pkgs.go-task
+    pkgs.python3
+    (pkgs.texlive.combine {
+      inherit (pkgs.texlive) scheme-medium latexmk biber isomath;
+    })
     pkgs.arity
     pkgs.badness
     pkgs.panache

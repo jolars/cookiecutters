@@ -6,6 +6,7 @@
 
 {
   packages = [
+    pkgs.go-task
     pkgs.bashInteractive
     pkgs.arity
     pkgs.panache

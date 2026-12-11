@@ -1,0 +1,18 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build the PDF in build/.
+    cmds:
+      - latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build "./main.tex"
+
+  clean:
+    desc: Remove the generated PDF and LaTeX build files.
+    cmds:
+      - latexmk -C -outdir=build "./main.tex"
+
+  format:
+    desc: Format the project.
+    cmds:
+      - badness format .
+      - panache format .

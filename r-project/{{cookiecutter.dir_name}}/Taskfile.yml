@@ -1,0 +1,24 @@
+version: '3'
+
+tasks:
+  paper:
+    desc: Build the manuscript PDF in build/.
+    cmds:
+      - latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -cd -outdir=../build paper/main.tex
+
+  arxiv:
+    desc: Build and verify the arXiv source archive and preview PDF.
+    cmds:
+      - python3 scripts/package_arxiv.py
+
+  test:
+    desc: Run the tests.
+    cmds:
+      - devenv tasks run project:test
+
+  format:
+    desc: Format the project.
+    cmds:
+      - arity format .
+      - badness format .
+      - panache format .
