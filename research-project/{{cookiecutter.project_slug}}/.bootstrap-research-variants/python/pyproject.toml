@@ -8,7 +8,7 @@ requires-python = ">={{ cookiecutter.python_version }}"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest>=8.4.2"]
+dev = ["pytest>=9.2.0"]
 
 [build-system]
 {% if cookiecutter.__with_rust == 'yes' -%}
