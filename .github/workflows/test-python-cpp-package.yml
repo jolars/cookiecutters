@@ -6,13 +6,11 @@ on:
     paths:
       - "python-cpp-package/**"
       - ".github/workflows/test-python-cpp-package.yml"
-      - ".github/actions/setup-devenv/action.yml"
   pull_request:
     branches: [main, master]
     paths:
       - "python-cpp-package/**"
       - ".github/workflows/test-python-cpp-package.yml"
-      - ".github/actions/setup-devenv/action.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
   workflow_dispatch:
@@ -52,7 +50,9 @@ jobs:
           test -f panache.toml
           test -f versionary.jsonc
 
-      - uses: ./.github/actions/setup-devenv
+      - uses: jolars/setup-devenv@v1
+        with:
+          working-directory: /tmp/mypkg
 
       - name: Smoke test in devenv
         working-directory: /tmp/mypkg

@@ -6,13 +6,11 @@ on:
     paths:
       - "r-project/**"
       - ".github/workflows/test-r-project.yml"
-      - ".github/actions/setup-devenv/action.yml"
   pull_request:
     branches: [main, master]
     paths:
       - "r-project/**"
       - ".github/workflows/test-r-project.yml"
-      - ".github/actions/setup-devenv/action.yml"
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
   workflow_dispatch:
@@ -50,7 +48,9 @@ jobs:
           test -f scripts/package_arxiv.py
           test ! -e Makefile
 
-      - uses: ./.github/actions/setup-devenv
+      - uses: jolars/setup-devenv@v1
+        with:
+          working-directory: /tmp/ReproducibleRProject
 
       - name: Smoke test in devenv
         working-directory: /tmp/ReproducibleRProject

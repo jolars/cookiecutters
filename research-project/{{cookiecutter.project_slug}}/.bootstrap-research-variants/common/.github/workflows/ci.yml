@@ -59,13 +59,5 @@ jobs:
       - uses: jolars/badness-action@v1
         with:
           lint: "false"
-{% raw %}
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ github.token }}
-          extra_nix_config: |
-            extra-substituters = https://devenv.cachix.org
-            extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
-      - run: nix profile install --accept-flake-config nixpkgs#devenv
+      - uses: jolars/setup-devenv@v1
       - run: devenv shell -- task paper
-{% endraw %}
